@@ -113,7 +113,7 @@ Key activities included:<br>
   <li>  Downloaded and opened the SQL file, finding staff salary and shareholder data stored in plain text.</li>
 * Proof of exploitation: Database backup downloaded directly; contents readable without any further exploitation. (Redact actual salary figures, names and shareholder details before including excerpts here.)
 * Affected asset: old/mediroza_db_backup_2019.sql
- ## 5. Risk Analysis / Impact
+ ## 04. Risk Analysis / Impact
   <table>
       <tr>	
         <th>#</th>
@@ -175,10 +175,18 @@ Attacker bypasses authentication entirely and gains access to the patient portal
       </tr>
   </table>
 
-  Risk Level Key: 🔴 Critical | 🟠 Medium | 🟡 Low<br>
+  Risk Level Key: 🔴 Critical | 🟠 High | 🟡 Medium<br>
+  Basis for ratings<br>
+<b>Critical:</b> leads directly to full authentication bypass, or exposes an entire dataset (database backup, directory of files) with no further exploitation needed.<br>
+<b>High:</b> exposes specific confidential records (patient reports) once a prior step is completed, or defeats a control meant to protect them.<br>
+<b>Medium:</b>  aids an attacker (enumeration, metadata) but requires further steps or doesn't by itself expose confidential data.<br>
 
-
-
+## 05. Recommendations and Remediation
+1.  Rebuild the login page to use parameterized queries or prepared statements, and show one generic error message for any failed login, so SQL injection and username enumeration are both closed off.<br>
+2.  Disable directory listing on all web-accessible folders and remove the old/ backup folder from the web root entirely, moving database backups to encrypted, access-restricted storage instead.<br>
+3.  Move patient report PDFs behind proper session-based access control outside the web root, and replace the weak, wordlist-crackable password scheme with strong, unique passwords or stronger document encryption.<br>
+4.  Strip metadata from every patient PDF before it is distributed (for example, with exiftool -all=), and make this an automatic step in report generation rather than a manual one.<br>
+5.  Re-test the login portal, PDF storage and backup folder after these fixes are applied to confirm all seven findings are fully resolved before the site is considered safe.<br>
 
 
 
