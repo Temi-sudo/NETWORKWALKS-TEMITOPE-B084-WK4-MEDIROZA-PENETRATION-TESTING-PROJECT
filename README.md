@@ -22,7 +22,7 @@
       </tr>
         <tr>
         <td><b>Authorized Target:</b></td>
-        <td>https://medirozahospital.com</td>
+        <td>https&#8203;://medirozahospital.com</td>
       </tr>
         <tr>
         <td><b>Authorized by:</b></td>
@@ -186,5 +186,8 @@ Attacker bypasses authentication entirely and gains access to the patient portal
 3.  Move patient report PDFs behind proper session-based access control outside the web root, and replace the weak, wordlist-crackable password scheme with strong, unique passwords or stronger document encryption.<br>
 4.  Strip metadata from every patient PDF before it is distributed (for example, with exiftool -all=), and make this an automatic step in report generation rather than a manual one.<br>
 5.  Re-test the login portal, PDF storage and backup folder after these fixes are applied to confirm all seven findings are fully resolved before the site is considered safe.<br>
+
+## Conclusion
+This penetration test revealed that the patient portal of the Mediroza Hospital website is susceptible to complete compromise due to a series of avoidable vulnerabilities — an unsanitized login field, a publicly accessible backup folder, and inadequate file-level protections — and must be addressed and re-evaluated prior to being deemed secure for managing patient and business information.
 
 
